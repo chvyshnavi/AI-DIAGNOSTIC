@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Healthcare Diagnostic System - Learnathon 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Landing Page */
+        .landing-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #00d4aa 0%, #00b8a0 50%, #f8f9fa 100%);
+            position: relative;
+        }
+        .landing-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 20s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            z-index: 10;
+        }
+        .nav-buttons {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+        }
+        .nav-btn {
+            background: #007bff;
+            color: white;
+            border: 2px solid #007bff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(10px);
+        }
+        .nav-btn:hover {
+            background: #0056b3;
+            border-color: #0056b3;
+            transform: translateY(-2px);
+            color: white;
+        }
+        .landing-content {
+            text-align: center;
+            color: #2c3e50;
+            z-index: 1;
+            position: relative;
+            max-width: 800px;
+            padding: 20px;
+            margin: auto;
+        }
+        .landing-content h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            color: #2c3e50;
+        }
+        .landing-content .subtitle {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            margin-top: 20px;
+            opacity: 0.8;
+            color: #34495e;
+        }
+        .landing-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary, .btn-secondary {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #00d4aa;
+            border: 2px solid rgba(0, 212, 170, 0.6);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .btn-outline:hover {
+            background: rgba(0, 212, 170, 0.1);
+            border-color: rgba(0, 212, 170, 0.9);
+            transform: translateY(-2px);
+        }
+
+        /* Landing Diagnostic Tool */
+        .landing-diagnostic {
+            margin-top: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 212, 170, 0.1);
+        }
+        .landing-diagnostic h2 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .landing-diagnostic > p {
+            color: #34495e;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        .quick-diagnostic-form {
+            color: #333;
+        }
+        .quick-diagnostic-form .form-group {
+            margin-bottom: 20px;
+        }
+        .quick-diagnostic-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        .quick-diagnostic-form textarea,
+        .quick-diagnostic-form input,
+        .quick-diagnostic-form select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        .quick-diagnostic-form textarea:focus,
+        .quick-diagnostic-form input:focus,
+        .quick-diagnostic-form select:focus {
+            outline: none;
+            border-color: #00d4aa;
+            box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+        }
+        .quick-demographics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .landing-diagnostic .diagnostic-btn {
+            background: linear-gradient(135deg, #00d4aa 0%, #00b8a0 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .landing-diagnostic .diagnostic-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 212, 170, 0.3);
+        }
+        .landing-diagnostic .diagnostic-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .landing-diagnostic .loading {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+        .landing-diagnostic .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #00d4aa;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        .landing-diagnostic .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+        .landing-diagnostic .result.success {
+            background: #e8f5e8;
+            border: 1px solid #4caf50;
+        }
+        .landing-diagnostic .result.error {
+            background: #ffebee;
+            border: 1px solid #f44336;
+        }
+        .landing-disclaimer {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #856404;
+            margin-top: 20px;
+        }
+
+        /* Hidden class for initially hidden elements */
+        .hidden {
+            display: none;
+        }
+        .landing-diagnostic.show {
+            display: block;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Auth Pages */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+        .auth-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .auth-header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .auth-header h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .auth-form {
+            padding: 40px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+        .auth-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .auth-links a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Home Page */
+        .home-page {
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 0;
+        }
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .navbar-brand {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #4CAF50;
+            text-decoration: none;
+        }
+        .navbar-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        .navbar-menu li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .navbar-menu li a:hover, .navbar-menu li a.active {
+            background: #4CAF50;
+            color: white;
+        }
+        .navbar-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        .page-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-header h1 {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .page-header p {
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        /* Page Sections */
+        .diagnostic-section, .reports-section, .scan-section {
+            display: none;
+        }
+        .diagnostic-section.active, .reports-section.active, .scan-section.active {
+            display: block;
+        }
+
+        /* Diagnostic Tool */
+        .diagnostic-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .diagnostic-header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .diagnostic-form {
+            padding: 40px;
+        }
+        .demographics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .diagnostic-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .diagnostic-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+        }
+        .diagnostic-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .loading {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4CAF50;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+        .result.success {
+            background: #e8f5f2;
+            border: 1px solid #00d4aa;
+        }
+        .result.error {
+            background: #ffebee;
+            border: 1px solid #f44336;
+        }
+        .confidence {
+            font-weight: bold;
+            color: #00d4aa;
+        }
+        .recommendations {
+            margin-top: 15px;
+        }
+        .recommendations ul {
+            padding-left: 20px;
+        }
+        .disclaimer {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #856404;
+        }
+
+        /* Reports Section */
+        .reports-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .report-card {
+            border: 1px solid #e1e5e9;
+            border-radius: 10px;
+            padding: 20px;
+            transition: box-shadow 0.3s ease;
+        }
+        .report-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .report-date {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .report-symptoms {
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .report-diagnosis {
+            color: #4CAF50;
+            font-weight: 500;
+        }
+
+        /* Scan Section */
+        .scan-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px;
+            text-align: center;
+        }
+        .upload-area {
+            border: 2px dashed #4CAF50;
+            border-radius: 10px;
+            padding: 40px;
+            margin: 30px 0;
+            transition: border-color 0.3s ease;
+        }
+        .upload-area:hover {
+            border-color: #45a049;
+        }
+        .upload-area.dragover {
+            background: #f8f9f8;
+            border-color: #4CAF50;
+        }
+        .upload-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        .upload-btn:hover {
+            background: #45a049;
+        }
+        #fileInput {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .top-nav {
+                top: 20px;
+                right: 20px;
+            }
+            .nav-buttons {
+                gap: 8px;
+            }
+            .nav-btn {
+                padding: 5px 10px;
+                font-size: 11px;
+            }
+            .landing-content h1 {
+                font-size: 2.5em;
+            }
+            .landing-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            .btn-outline {
+                width: 100%;
+                max-width: 300px;
+                margin-top: 0;
+            }
+            .landing-diagnostic {
+                margin-top: 40px;
+                padding: 30px 20px;
+            }
+            .landing-diagnostic h2 {
+                font-size: 1.5em;
+            }
+            .quick-demographics {
+                grid-template-columns: 1fr;
+            }
+            .navbar-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .navbar-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .demographics {
+                grid-template-columns: 1fr;
+            }
+            .reports-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Page transitions */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landingPage" class="page active landing-page">
+        <!-- Top navigation buttons -->
+        <div class="top-nav">
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="scrollToDiagnostic()">
+                    <i class="fas fa-stethoscope"></i> Try Tool
+                </button>
+                <button class="nav-btn" onclick="showPage('signupPage')">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </button>
+                <button class="nav-btn" onclick="showPage('loginPage')">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </div>
+        </div>
+
+        <div class="landing-content">
+            <h1><i class="fas fa-stethoscope"></i> AI Diagnostic System</h1>
+            <p class="subtitle">Revolutionary AI-powered health diagnostics for accurate, fast, and reliable medical insights. Join thousands of users who trust our intelligent diagnostic platform.</p>
+            <div class="landing-buttons">
+                <button class="nav-btn" onclick="scrollToDiagnostic()">
+                    <i class="fas fa-stethoscope"></i> Try Diagnostic Tool
+                </button>
+            </div>
+
+            <!-- Quick Diagnostic Tool on Landing Page -->
+            <div class="landing-diagnostic hidden">
+                <h2><i class="fas fa-stethoscope"></i> Try Our AI Diagnostic Tool</h2>
+                <p>Get instant AI-powered health insights - no account required!</p>
+                <div class="quick-diagnostic-form">
+                    <div class="form-group">
+                        <label for="landingSymptoms"><i class="fas fa-notes-medical"></i> Describe your symptoms:</label>
+                        <textarea id="landingSymptoms" placeholder="e.g., fever, cough, headache, chest pain..." rows="3"></textarea>
+                    </div>
+                    <div class="quick-demographics">
+                        <div class="form-group">
+                            <label for="landingAge"><i class="fas fa-birthday-cake"></i> Age (optional):</label>
+                            <input type="number" id="landingAge" placeholder="Age" min="1" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="landingGender"><i class="fas fa-venus-mars"></i> Gender (optional):</label>
+                            <select id="landingGender">
+                                <option value="">Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button id="landingDiagnoseBtn" class="diagnostic-btn" onclick="landingDiagnose()">
+                        <span class="btn-text"><i class="fas fa-search"></i> Get Quick Diagnosis</span>
+                        <span class="loading" id="landingLoading">
+                            <div class="spinner"></div>
+                            Analyzing...
+                        </span>
+                    </button>
+                    <div id="landingResult" class="result"></div>
+                    <div class="landing-disclaimer">
+                        <strong>Medical Disclaimer:</strong> This tool is for educational purposes only and should not replace professional medical advice. Always consult with a qualified healthcare provider for any health concerns.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page auth-page">
+        <div class="auth-container">
+            <div class="auth-header">
+                <button class="back-btn" onclick="showPage('landingPage')" title="Back to Home">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+                <p>Welcome back to AI Healthcare</p>
+            </div>
+            <div class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button class="btn-primary" onclick="login()" style="width: 100%; margin-bottom: 20px;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div class="auth-links">
+                    <a href="#" onclick="showPage('signupPage')">Don't have an account? Sign up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signupPage" class="page auth-page">
+        <div class="auth-container">
+            <div class="auth-header">
+                <button class="back-btn" onclick="showPage('landingPage')" title="Back to Home">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2><i class="fas fa-user-plus"></i> Sign Up</h2>
+                <p>Join AI Healthcare Diagnostic System</p>
+            </div>
+            <div class="auth-form">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create a password" required>
+                </div>
+                <button class="btn-primary" onclick="signup()" style="width: 100%; margin-bottom: 20px;">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </button>
+                <div class="auth-links">
+                    <a href="#" onclick="showPage('loginPage')">Already have an account? Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page home-page">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <a href="#" class="navbar-brand" onclick="showPage('homePage')">
+                    <i class="fas fa-stethoscope"></i> AI Healthcare
+                </a>
+                <ul class="navbar-menu">
+                    <li><a href="#" id="diagnosticNav" onclick="showSection('diagnostic')" class="active">Diagnostic Tool</a></li>
+                    <li><a href="#" id="reportsNav" onclick="showSection('reports')">Patient Reports</a></li>
+                    <li><a href="#" id="scanNav" onclick="showSection('scan')">Scan</a></li>
+                </ul>
+                <div class="navbar-user">
+                    <span id="userName">Welcome, User</span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="page-content">
+            <div class="page-header">
+                <h1>AI Healthcare Diagnostic System</h1>
+                <p>Advanced AI-powered medical diagnostics and health management platform</p>
+            </div>
+
+            <!-- Diagnostic Tool Section -->
+            <div id="diagnosticSection" class="diagnostic-section active">
+                <div class="diagnostic-container">
+                    <div class="diagnostic-header">
+                        <h2><i class="fas fa-stethoscope"></i> AI Diagnostic Tool</h2>
+                        <p>Get instant AI-powered health diagnosis</p>
+                    </div>
+                    <div class="diagnostic-form">
+                        <div class="form-group">
+                            <label for="symptoms"><i class="fas fa-notes-medical"></i> Describe your symptoms:</label>
+                            <textarea id="symptoms" placeholder="e.g., fever, cough, headache, chest pain..." rows="4"></textarea>
+                        </div>
+                        <div class="demographics">
+                            <div class="form-group">
+                                <label for="age"><i class="fas fa-birthday-cake"></i> Age (optional):</label>
+                                <input type="number" id="age" placeholder="Enter your age" min="1" max="120">
+                            </div>
+                            <div class="form-group">
+                                <label for="gender"><i class="fas fa-venus-mars"></i> Gender (optional):</label>
+                                <select id="gender">
+                                    <option value="">Select gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button id="diagnoseBtn" class="diagnostic-btn" onclick="diagnose()">
+                            <span class="btn-text"><i class="fas fa-search"></i> Get AI Diagnosis</span>
+                            <span class="loading" id="loading">
+                                <div class="spinner"></div>
+                                Analyzing...
+                            </span>
+                        </button>
+                        <div id="result" class="result"></div>
+                        <div class="disclaimer">
+                            <strong>Medical Disclaimer:</strong> This tool is for educational purposes only and should not replace professional medical advice. Always consult with a qualified healthcare provider for any health concerns.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patient Reports Section -->
+            <div id="reportsSection" class="reports-section">
+                <div class="reports-container">
+                    <h2><i class="fas fa-file-medical"></i> Patient Reports</h2>
+                    <p>View your diagnostic history and health reports</p>
+                    <div class="reports-grid" id="reportsGrid">
+                        <!-- Reports will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scan Section -->
+            <div id="scanSection" class="scan-section">
+                <div class="scan-container">
+                    <h2><i class="fas fa-camera"></i> Medical Scan Analysis</h2>
+                    <p>Upload medical images for AI-powered analysis</p>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 3em; color: #4CAF50; margin-bottom: 20px;"></i>
+                        <h3>Drag & Drop Medical Images</h3>
+                        <p>or</p>
+                        <label for="fileInput" class="upload-btn">
+                            <i class="fas fa-folder-open"></i> Choose Files
+                        </label>
+                        <input type="file" id="fileInput" accept="image/*" multiple>
+                        <p style="margin-top: 20px; color: #666; font-size: 14px;">Supported formats: JPG, PNG, DICOM (up to 10MB each)</p>
+                    </div>
+                    <div id="scanResult" style="margin-top: 30px; display: none;">
+                        <h3>Scan Analysis Results</h3>
+                        <div id="scanOutput"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
